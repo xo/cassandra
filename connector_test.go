@@ -192,17 +192,14 @@ func TestAuthenticationRefused(t *testing.T) {
 			if err == nil {
 				t.Fatal("expected an error")
 			}
-			if got := errors.Is(err, ErrAuthentication); got != test.want {
-				t.Errorf("Is(ErrAuthentication) = %t, want %t", got, test.want)
+			if got := errors.Is(err, dbimp.ErrAuthentication); got != test.want {
+				t.Errorf("Is(dbimp.ErrAuthentication) = %t, want %t", got, test.want)
 			}
 			var r interface{ AuthenticationRefused() bool }
 			if got := errors.As(err, &r) && r.AuthenticationRefused(); got != test.want {
 				t.Errorf("AuthenticationRefused = %t, want %t", got, test.want)
 			}
 		})
-	}
-	if !ErrAuthentication.AuthenticationRefused() || ErrConnectorClosed.AuthenticationRefused() {
-		t.Error("the method of Error is wrong")
 	}
 }
 

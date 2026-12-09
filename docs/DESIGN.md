@@ -189,6 +189,7 @@ When a driver implements `NamedValueChecker`, `database/sql` does not call
 | a `gocql.Marshaler` | nil | gocql marshals it. This comes before `driver.Valuer`, so that a type with both uses the native form. |
 | a `driver.Valuer`, such as `sql.Null[T]` | `driver.ErrSkip` | `database/sql` calls `Value` and converts the result. |
 | a type of `dbimp`, an `*apd.Decimal` or a `netip.Addr` | nil, after it becomes the value that gocql takes | The canonical types of a column bind too (D32). |
+| a decimal of another type that has the method `Decompose` | nil, after it becomes a decimal that gocql marshals | `database/sql` names the interface. The parts become an `*apd.Decimal`, and a nil pointer is NULL. |
 | a channel, a function, a complex number or an unsafe pointer | an error that wraps `dbimp.ErrNotSupported` | gocql can never bind these. |
 | anything else | nil | gocql marshals it when the statement runs. |
 
@@ -437,7 +438,7 @@ finds `gocql.ErrSessionClosed`. A test must confirm which of these gocql
 returns as a pointer and which as a value.
 
 An error that says the server refused the credential matches
-`ErrAuthentication` and has the method `AuthenticationRefused() bool`, which
+`dbimp.ErrAuthentication` and has the method `AuthenticationRefused() bool`, which
 usql asks of an error. It is true for a wrong username or password and false
 for a refusal for lack of a permission. gocql gives
 `*gocql.RequestErrCredentials` once a session exists. While it creates the

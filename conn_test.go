@@ -1,6 +1,7 @@
 package cassandra
 
 import (
+	"bytes"
 	"database/sql"
 	"database/sql/driver"
 	"errors"
@@ -11,6 +12,7 @@ import (
 	"uuid"
 
 	gocql "github.com/apache/cassandra-gocql-driver/v2"
+	"github.com/cockroachdb/apd/v3"
 	"github.com/xo/dbimp"
 )
 
@@ -219,5 +221,62 @@ func TestNoTransactions(t *testing.T) {
 	db := newTestDB(t, &fakeSession{})
 	if _, err := db.BeginTx(t.Context(), nil); !errors.Is(err, dbimp.ErrNotSupported) {
 		t.Errorf("got %v, want %v", err, dbimp.ErrNotSupported)
+	}
+}
+
+// decomposer is a decimal that gives its parts through Decompose, the interface
+// that database/sql names, and has no Valuer or Marshaler. Its form is the
+// one of a decimal type that comes from another package.
+type decomposer struct {
+	d *apd.Decimal
+}
+
+func (v decomposer) Decompose(buf []byte) (byte, bool, []byte, int32) { return v.d.Decompose(buf) }
+
+// pointerDecomposer has Decompose on a pointer, as *apd.Decimal does. The
+// method panics on nil, so a test fails if bind calls it.
+type pointerDecomposer struct{ d apd.Decimal }
+
+func (p *pointerDecomposer) Decompose(buf []byte) (byte, bool, []byte, int32) {
+	return p.d.Decompose(buf)
+}
+
+// TestBindDecomposeNil binds a nil pointer of a type that has Decompose, which
+// is NULL and must not call the method.
+func TestBindDecomposeNil(t *testing.T) {
+	t.Parallel()
+	var c conn
+	nv := &driver.NamedValue{Ordinal: 1, Value: (*pointerDecomposer)(nil)}
+	if err := c.CheckNamedValue(nv); err != nil || nv.Value != nil {
+		t.Errorf("got %v, %v, want nil, nil", nv.Value, err)
+	}
+}
+
+// TestBindDecompose binds a value that has Decompose and nothing else, and
+// marshals the bound value with gocql, as a statement does.
+func TestBindDecompose(t *testing.T) {
+	t.Parallel()
+	for _, in := range []string{"0", "1.50", "-123456789.987654321", "1E+3"} {
+		d, _, err := apd.NewFromString(in)
+		if err != nil {
+			t.Fatal(err)
+		}
+		want, err := decimal{d}.MarshalCQL(nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var c conn
+		nv := &driver.NamedValue{Ordinal: 1, Value: decomposer{d}}
+		if err := c.CheckNamedValue(nv); err != nil {
+			t.Fatalf("%s: CheckNamedValue: %v", in, err)
+		}
+		got, err := gocql.Marshal(native(gocql.TypeDecimal), nv.Value)
+		if err != nil {
+			t.Errorf("%s: gocql cannot marshal %T: %v", in, nv.Value, err)
+			continue
+		}
+		if !bytes.Equal(got, want) {
+			t.Errorf("%s: got %x, want %x", in, got, want)
+		}
 	}
 }

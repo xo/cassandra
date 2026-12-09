@@ -373,8 +373,38 @@ func bind(v any) (any, bool) {
 		return []int32(v), true
 	case dbimp.Vector[int64]:
 		return []int64(v), true
+	case decimalDecompose:
+		// A decimal type of another package, which database/sql reads
+		// through Decompose. A nil pointer of such a type is NULL.
+		if rv := reflect.ValueOf(v); rv.Kind() == reflect.Pointer && rv.IsNil() {
+			return nil, true
+		}
+		return decomposed{v}, true
 	}
 	return v, false
+}
+
+// decimalDecompose is the interface that database/sql names for a decimal that
+// gives its parts. *apd.Decimal has the method, and so does a decimal type of
+// another package.
+type decimalDecompose interface {
+	Decompose(buf []byte) (form byte, negative bool, coefficient []byte, exponent int32)
+}
+
+// decomposed is a decimal of another type that gocql marshals. It reads the
+// parts of the decimal into an *apd.Decimal, and that writes the wire form.
+type decomposed struct {
+	v decimalDecompose
+}
+
+// MarshalCQL satisfies gocql.Marshaler.
+func (d decomposed) MarshalCQL(info gocql.TypeInfo) ([]byte, error) {
+	form, negative, coefficient, exponent := d.v.Decompose(nil)
+	x := new(apd.Decimal)
+	if err := x.Compose(form, negative, coefficient, exponent); err != nil {
+		return nil, fmt.Errorf("reading the parts of a decimal of the type %T: %w: %w", d.v, dbimp.ErrInvalidValue, err)
+	}
+	return decimal{x}.MarshalCQL(info)
 }
 
 // date is a dbimp.Date that gocql marshals. gocql writes a time.Time that is the

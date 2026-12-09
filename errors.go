@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	gocql "github.com/apache/cassandra-gocql-driver/v2"
+	"github.com/xo/dbimp"
 )
 
 // Error is an error that the driver reports.
@@ -19,22 +20,13 @@ func (err Error) Error() string {
 // Error values. The other errors of the driver wrap the errors of dbimp: a DSN
 // wraps dbimp.ErrScheme, dbimp.ErrUnknownKey, dbimp.ErrRepeatedKey or
 // dbimp.ErrInvalidValue, and a feature that Cassandra has no form of, such as a
-// transaction or a named argument, wraps dbimp.ErrNotSupported.
+// transaction or a named argument, wraps dbimp.ErrNotSupported. An error for a
+// server that refused the credential matches dbimp.ErrAuthentication with
+// errors.Is, and has the method AuthenticationRefused.
 const (
 	// ErrConnectorClosed is returned by Connect after Close.
 	ErrConnectorClosed Error = "connector is closed"
-	// ErrAuthentication is a server that refused the credential. An error
-	// that the driver returns for a wrong username or password matches it
-	// with errors.Is, and has the method AuthenticationRefused.
-	ErrAuthentication Error = "authentication refused"
 )
-
-// AuthenticationRefused reports whether err is ErrAuthentication. usql asks
-// an error for it, to decide that the server refused the credential. usql
-// declares the interface, so this package imports nothing of it.
-func (err Error) AuthenticationRefused() bool {
-	return err == ErrAuthentication
-}
 
 // serverError is an error from gocql that the driver classifies. It keeps the
 // message of gocql. refused is true when the server refused the credential.
@@ -49,9 +41,9 @@ func (e *serverError) Error() string { return e.err.Error() }
 // Unwrap returns the error from gocql.
 func (e *serverError) Unwrap() error { return e.err }
 
-// Is reports whether target is ErrAuthentication and the server refused the
+// Is reports whether target is dbimp.ErrAuthentication and the server refused the
 // credential.
-func (e *serverError) Is(target error) bool { return e.refused && target == ErrAuthentication }
+func (e *serverError) Is(target error) bool { return e.refused && target == dbimp.ErrAuthentication }
 
 // AuthenticationRefused reports whether the server refused the credential.
 func (e *serverError) AuthenticationRefused() bool { return e.refused }
