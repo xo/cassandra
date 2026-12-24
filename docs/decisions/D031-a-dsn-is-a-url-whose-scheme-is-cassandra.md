@@ -2,7 +2,7 @@
 
 Status: Decided. Replaces D5. Amends D24 and D27. Amended by D34.
 
-Ken decided on 2026-10-08 that the DSN is a standard URL whose scheme is the
+The maintainer decided on 2026-10-08 that the DSN is a standard URL whose scheme is the
 one name of the driver, and that the driver keeps no alias and no older form
 (dbimp D27, dbimp D28 and dbimp D35). `dburl` turns every alias, such as `ca`,
 `scylla` and `cql`, into this URL.
@@ -18,4 +18,4 @@ one name of the driver, and that the driver keeps no alias and no older form
 - `FormatDSN` writes the URL that `ParseDSN` reads back.
 - A list of hosts is the one thing that a standard URL does not hold. The driver
   keeps what D24 made, a list in the host part and a repeated `host` key, until
-  Ken decides how a list is written (open question 13).
+  the maintainer decides how a list is written (open question 13).

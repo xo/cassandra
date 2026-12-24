@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken asked for this on 2026-09-27. Load the `simple-english` skill before you
+The maintainer asked for this on 2026-09-27. Load the `simple-english` skill before you
 write any text that a person reads: a document, a code comment, an error
 message or a commit message. Follow it for that text.
 

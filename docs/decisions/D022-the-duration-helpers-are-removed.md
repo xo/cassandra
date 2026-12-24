@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-27. It answers what was open question 6.
+The maintainer decided this on 2026-09-27. It answers what was open question 6.
 
 `DurationToDuration` and `InterfaceToDuration` go in W16. Nothing in `usql`,
 `dbmeta`, `dburl` or `dbtpl` calls them. Both count a month as 30.4375 days,

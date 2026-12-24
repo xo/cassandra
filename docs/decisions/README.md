@@ -4,9 +4,9 @@ Every decision of this repository is a file in this folder, one for each
 decision, named by its number and its title. This table is the index. Find
 the number here, then open the file.
 
-Each file opens with its status. `Decided` means that Ken settled it, or that
+Each file opens with its status. `Decided` means that the maintainer settled it, or that
 it follows from a rule every `xo` repository keeps. `Proposed` means a
-recommendation that waits for Ken. A decision that changes an earlier one
+recommendation that waits for the maintainer. A decision that changes an earlier one
 says so in its status, as "Amends D5", and the earlier one says it back, as
 "Amended by D24". Read the status before the decision.
 

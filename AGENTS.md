@@ -10,7 +10,8 @@ writes its DSN.
 These hold in every `xo` repository, for every coding agent (D110 of `dbmeta`,
 D28).
 
-1. Stage changes for review. Commit and push only when Ken says so.
+1. Stage changes for review. Commit and push only when the maintainer
+   says so.
 2. Load the `simple-english` skill before you write any text that a person
    reads: a document, a code comment, an error message or a commit message.
    Follow it for that text.
@@ -26,7 +27,8 @@ every other agent read the same rules. Edit this file, not that one.
    (dbimp D28 and dbimp D30). Its DSN is a standard URL whose scheme is that
    name, parsed with `net/url`, with no form kept from an earlier driver (D31).
    Never write a list of schemes or of aliases here. That taxonomy belongs to
-   `dburl`, which writes the URL. Never rename the driver without Ken. See D27.
+   `dburl`, which writes the URL. Never rename the driver without the
+   maintainer. See D27.
 2. The package holds no configuration and logs nothing. A caller who needs a
    gocql setting builds a `gocql.ClusterConfig` and passes it to
    `NewConnector`. See D8.
@@ -45,7 +47,8 @@ every other agent read the same rules. Edit this file, not that one.
    write twice. See D9 and D33.
 6. The module depends on the standard library, gocql, `github.com/xo/dbimp` and
    `github.com/cockroachdb/apd/v3` for decimals, and on nothing else.
-   `depguard` holds the list. Ask Ken before you add a dependency. See D30.
+   `depguard` holds the list. Ask the maintainer before you add a
+   dependency. See D30.
 7. Never import `dburl`, `dbmeta`, `usql` or `dbtpl`. Read their source when you
    need a fact, and run `dbrun` from a checkout of `dbmeta` as a tool. Only a
    test imports `dbimp/dbimptest`.
@@ -58,8 +61,8 @@ every other agent read the same rules. Edit this file, not that one.
 11. Register the driver from `init` in `driver.go`, never from a test body.
     `go test -count=2` fails on a second registration, and that is why CI runs
     it.
-12. Ken reviews the staged changes. Stage your work and stop. Commit, push, tag
-    or publish a release only when Ken says so, and ask again for each one.
+12. The maintainer reviews the staged changes. Stage your work and stop. Commit, push, tag
+    or publish a release only when the maintainer says so, and ask again for each one.
 13. Only `session.go` calls gocql to run a statement. Every other file reaches
     gocql through the `session` and `iterator` interfaces, so that the unit
     tests can replace it with the fake in `fake_test.go`.
@@ -111,7 +114,7 @@ every other agent read the same rules. Edit this file, not that one.
 A document that is not in this table does not exist. If you cannot find where
 something is written down, it is not written down. Do not decide an open
 question yourself. The open questions are at the end of `docs/PLAN.md`. Ask
-Ken.
+the maintainer.
 
 ## Decisions
 

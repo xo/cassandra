@@ -2,7 +2,7 @@
 
 Status: Decided. Amends D17.
 
-Ken decided this on 2026-09-27.
+The maintainer decided this on 2026-09-27.
 
 Go 1.27 has a `uuid` package in the standard library, with
 `type UUID [16]byte`. gocql knows only `gocql.UUID`: its marshal and unmarshal
@@ -33,4 +33,4 @@ text form.
 A collection that holds the standard type, such as `[]uuid.UUID` for a
 `list<uuid>`, is not supported in either direction. gocql does not convert
 the elements, and a conversion by reflection is much more code for a rare
-case. Ken chose to leave it out.
+case. The maintainer chose to leave it out.

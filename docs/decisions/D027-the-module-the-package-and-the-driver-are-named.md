@@ -2,7 +2,7 @@
 
 Status: Decided. Replaces D1 and D4. Amends D3, D11 and D24. Amended by D31.
 
-Ken decided this on 2026-10-08. Amends D3, D11 and D24.
+The maintainer decided this on 2026-10-08. Amends D3, D11 and D24.
 
 The name `cql` goes. CQL is the query language, and the product is Cassandra,
 which `dburl`, `usql` and `dbmeta` already call it. The repository is

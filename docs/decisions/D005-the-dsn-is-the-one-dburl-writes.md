@@ -3,7 +3,7 @@
 Status: Replaced by D31. Amended by D24.
 
 Amended by D24: a DSN can also be a URL, and after the rewrite `dburl` sends
-the URL. The form below stays accepted. Ken accepted this entry on
+the URL. The form below stays accepted. The maintainer accepted this entry on
 2026-09-27.
 
 The DSN is `host[:port][,host[:port]...]?key=value&...`, and the keys are the

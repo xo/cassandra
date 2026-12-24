@@ -2,7 +2,7 @@
 
 Status: Decided. Amended by D33.
 
-Ken decided this on 2026-09-27. It answers what was open question 7.
+The maintainer decided this on 2026-09-27. It answers what was open question 7.
 
 Every query option type, such as `cql.PageSize`, satisfies one unexported
 interface. A caller can pass an option in the argument list:

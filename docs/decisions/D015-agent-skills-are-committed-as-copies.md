@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-This is the rule that `dbmeta` D89 records. Ken decided it on 2026-09-27 for
+This is the rule that `dbmeta` D89 records. The maintainer decided it on 2026-09-27 for
 every `xo` repository.
 
 The repository carries two agent skills. A skill is a set of instructions

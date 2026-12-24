@@ -33,10 +33,10 @@ and the driver `cassandra`. W20 and W21 are done.
 1. Find out why the nightly run of the workflow stopped. The last scheduled run
    was on 2026-10-14. GitHub reports the workflow as active, and a push still
    starts a run.
-2. If Ken agrees, write the report of the tuple faults to Apache (W18). Both
+2. If the maintainer agrees, write the report of the tuple faults to Apache (W18). Both
    faults are still in gocql `v2.2.0`, measured on 2026-12-25.
 
-## Open for Ken
+## Open for the maintainer
 
-Open question 20 in [PLAN.md](PLAN.md) waits for Ken: a report to Apache about
+Open question 20 in [PLAN.md](PLAN.md) waits for the maintainer: a report to Apache about
 tuples (W18).

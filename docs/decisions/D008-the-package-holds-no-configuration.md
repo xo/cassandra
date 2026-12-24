@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken accepted this on 2026-09-27.
+The maintainer accepted this on 2026-09-27.
 
 `CqlDriver` is an exported package variable with a mutable `Logger`, and it
 logs to standard error by default. `DbConsistencyLevels` and `DbConsistency`

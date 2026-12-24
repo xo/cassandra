@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken decided this on 2026-09-27. It answers what was open question 4.
+The maintainer decided this on 2026-09-27. It answers what was open question 4.
 
 The workflow checks out `xo/dbmeta` at a pinned commit. Each integration job
 runs `cd test && go run ./cmd/dbrun start <release>`, reads the DSN from

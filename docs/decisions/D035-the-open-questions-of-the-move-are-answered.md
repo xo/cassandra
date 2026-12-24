@@ -2,10 +2,10 @@
 
 Status: Decided. Amends D32.
 
-Ken answered the open questions of the move to `dbimp` on 2026-10-08. D34 holds
+The maintainer answered the open questions of the move to `dbimp` on 2026-10-08. D34 holds
 the answer about the list of hosts.
 
-- The first tag is `v0.1.0`. Ken tags the module, and nothing here tags it.
+- The first tag is `v0.1.0`. The maintainer tags the module, and nothing here tags it.
 - `github.com/xo/cql` gets nothing: no notice and no final tag.
 - This repository is the Cassandra driver. `dbimp` does not write one, and the
   earlier plan that `xo/cql` gets no more work once `dbimp` has a Cassandra driver

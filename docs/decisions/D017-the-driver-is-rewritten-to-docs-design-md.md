@@ -5,7 +5,7 @@ Status: Decided. Amends D12. Amended by D25 and D32.
 Amended by D25: a uuid column decodes into the standard uuid.UUID, not into
 a string.
 
-Ken accepted this on 2026-09-27.
+The maintainer accepted this on 2026-09-27.
 
 [DESIGN.md](../DESIGN.md) is the target design. It came from the Go 1.27.1 and
 gocql `v2.1.2` source, from Gemini and DeepSeek, and from the `n1ql` session,

@@ -2,7 +2,7 @@
 
 Status: Decided. Amends D5. Amended by D27, D31 and D34.
 
-Ken decided this on 2026-09-27.
+The maintainer decided this on 2026-09-27.
 
 A DSN that starts with `cassandra://` or `cql://` is a URL, and the driver
 parses it with `net/url`. Any other DSN is the D5 form, which stays accepted
@@ -33,7 +33,7 @@ keyspace in the path and a `keyspace` key.
 
 After the rewrite, `dburl` sends the URL itself as the DSN. `dburl` owns the
 list of scheme aliases, such as `ca`, `scylla` and `datastax`, so it rewrites
-the scheme to `cql://` before it sends the URL. Ken decided that on
+the scheme to `cql://` before it sends the URL. The maintainer decided that on
 2026-09-27. This driver accepts only `cassandra://` and `cql://`, and it never
 repeats the alias list. W14 makes the change in `dburl`.
 

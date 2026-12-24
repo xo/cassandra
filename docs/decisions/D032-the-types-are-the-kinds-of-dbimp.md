@@ -2,7 +2,7 @@
 
 Status: Decided. Amends D17. Replaces D26. Amended by D35.
 
-Ken decided on 2026-10-08 that each column has the Go type that fits the type
+The maintainer decided on 2026-10-08 that each column has the Go type that fits the type
 that Cassandra names for it, by the kinds of the types document of `dbimp`
 (dbimp D135, dbimp D137 and dbimp D138).
 

@@ -49,7 +49,7 @@ The upstream sweep, done on 2026-09-27, found nothing new to import:
 The defects come from the projects that use this driver:
 
 - `xo/usql` #58, "Cassandra not working", closed. A statement came back as
-  `(0 rows)` where `cqlsh` returned a row, and Ken diagnosed the driver as
+  `(0 rows)` where `cqlsh` returned a row, and the maintainer diagnosed the driver as
   not reporting errors. That is W6.
 - `xo/dbmeta` D62, in `dbmeta/docs/PLAN.md`. The driver returns an empty
   string for a CQL NULL, and a refused statement arrived as an empty result.
@@ -353,7 +353,7 @@ Done on 2026-09-27. Nothing was brought over. The working tree of
 `xo/cqlsql` holds file renames, `io` in place of `io/ioutil`, and the import
 path of `v2`. W16 rewrote every file and made the move to `v2` itself. The
 work also kept every fault that W6 to W12 name, and it kept the exported
-`Logger` that D8 removes. Ken can archive `xo/cqlsql`.
+`Logger` that D8 removes. The maintainer can archive `xo/cqlsql`.
 
 Do this before W5, because of D18. `xo/cqlsql` has uncommitted work in its
 working tree, at `../cqlsql`: 26 files, 733 lines added and 1016 removed.
@@ -362,8 +362,8 @@ the decisions here allow, as its own commit, and name `xo/cqlsql` in the
 commit message. Record in this item what you took and what you left, with the
 reason for each.
 
-Do not change the `xo/cqlsql` working tree. When this item is done, tell Ken,
-and he archives `xo/cqlsql`.
+Do not change the `xo/cqlsql` working tree. When this item is done, tell the maintainer,
+and they archive `xo/cqlsql`.
 
 ## W18. Report the tuple fault to apache/cassandra-gocql-driver
 
@@ -390,7 +390,7 @@ This driver scans a tuple with a NULL element correctly, because it does not use
 that call. A search of the CASSGO project in the issue tracker of Apache on the
 same day found no report of either fault.
 
-Filing an issue in another project is Ken's decision. Once he agrees, write
+Filing an issue in another project is the maintainer's decision. Once they agree, write
 the report with a small program that fails, and link it here.
 
 ## W19. Remove gopkg.in/inf.v0 when gocql allows it. Superseded by W21.
@@ -432,7 +432,7 @@ Done. This repository changed in `v0.1.0`, on 2026-10-08. On 2026-12-25, `dburl`
 of `dbmeta` require `v0.3.0` of this module. The workflow pins `v0.7.0` of
 `dbmeta`. The list below is the plan of 2026-10-08.
 
-Ken decided this on 2026-10-08 (D27). What remained was in the other
+The maintainer decided this on 2026-10-08 (D27). What remained was in the other
 repositories, and each made it by its own rules:
 
 - `dburl`: name the scheme and the driver `cassandra`, with `cql` as an alias.
@@ -447,7 +447,7 @@ repositories, and each made it by its own rules:
   has moved, because the pinned commit still builds its tests with the old
   module. The workflow sets `CASSANDRA_DSN` from `dbrun dsn`.
 
-Ken tags the module (open question 9).
+The maintainer tags the module (open question 9).
 
 ## W21. Move the driver to the drivers of dbimp. Done.
 
@@ -455,7 +455,7 @@ Done. This repository changed in `v0.1.0`, on 2026-10-08, and the other
 repositories followed, as W20 records. The list below is the plan of
 2026-10-08.
 
-Ken decided this on 2026-10-08 (D30 to D33). The DSN, the types, the options and
+The maintainer decided this on 2026-10-08 (D30 to D33). The DSN, the types, the options and
 the errors follow `dbimp`, and the tests cover each. What remained was in the
 other repositories, and each made it by its own rules (W20):
 
@@ -466,4 +466,4 @@ other repositories, and each made it by its own rules (W20):
   principal for Cassandra (open question 18). `dbmeta.Cassandra` becomes
   `"cassandra"` (D35).
 - `usql`: import `github.com/xo/cassandra`, and register `cassandra`.
-- Ken tags the module `v0.1.0` when he says (D35).
+- The maintainer tags the module `v0.1.0` when they say (D35).

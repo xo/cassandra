@@ -2,13 +2,13 @@
 
 Status: Decided. Amends D3 and D26.
 
-Ken decided on 2026-10-08 that this repository moves the Cassandra driver
+The maintainer decided on 2026-10-08 that this repository moves the Cassandra driver
 there and drops the name CQL, so that it is consistent with the drivers of
 `github.com/xo/dbimp`. The driver follows the same layout, the same rules and
 the same tests, with the changes that a native protocol needs.
 
 - The module depends on the standard library, gocql, `github.com/xo/dbimp` and
-  `github.com/cockroachdb/apd/v3` for decimals (dbimp D33). Ken approved the
+  `github.com/cockroachdb/apd/v3` for decimals (dbimp D33). The maintainer approved the
   import of `dbimp` and of `dbimptest` on 2026-10-08, to share the common
   implementations of the options, the DSN, the types and the tests, and so to
   reduce the code that this repository keeps. The dependency runs from this

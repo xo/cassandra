@@ -2,7 +2,7 @@
 
 Status: Decided. Amended by D27.
 
-Ken accepted this on 2026-09-27.
+The maintainer accepted this on 2026-09-27.
 
 The tests today need a Cassandra on `127.0.0.1` and read `flag` values in
 `TestMain`. `go test ./...` fails on any machine without one.

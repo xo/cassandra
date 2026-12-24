@@ -2,7 +2,7 @@
 
 Status: Decided. Amends D9 and D23.
 
-Ken decided on 2026-10-08 that the driver takes the options of one statement
+The maintainer decided on 2026-10-08 that the driver takes the options of one statement
 through the machinery of `dbimp` (dbimp D109), and reports its errors with the
 sentinel errors of `dbimp`.
 

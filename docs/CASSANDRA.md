@@ -230,7 +230,7 @@ did not review the move to the types of `dbimp`.
 
 ## Open questions
 
-The open questions that wait for Ken are at the end of [PLAN.md](PLAN.md).
+The open questions that wait for the maintainer are at the end of [PLAN.md](PLAN.md).
 
 ## Integration tests
 

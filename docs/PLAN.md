@@ -35,11 +35,11 @@ skills (D15, D16).
 
 ## Open questions
 
-Do not decide an open question yourself. Ask Ken. When one is answered, it
+Do not decide an open question yourself. Ask the maintainer. When one is answered, it
 becomes a numbered decision in [decisions/](decisions/README.md) and leaves
 this list.
 
-Ken answered the first seven on 2026-09-27, as D17 to D23
+The maintainer answered the first seven on 2026-09-27, as D17 to D23
 record, and the questions of the move to `dbimp` on 2026-10-08, as D34 and D35
 record. Questions 18 and 19 were work in other repositories, and that work is
 done:
@@ -49,10 +49,10 @@ done:
 - Question 19: `dburl` has the scheme and the driver `cassandra`, and it names
   `github.com/xo/cassandra`.
 
-Ken answered question 21 on 2026-12-25, as D36 records.
+The maintainer answered question 21 on 2026-12-25, as D36 records.
 
 The next question takes the next number, so that a number in an older entry
 still means the same question.
 
-20. Does Ken want a report to Apache about the tuple faults? Both are still in
+20. Does the maintainer want a report to Apache about the tuple faults? Both are still in
     gocql `v2.2.0` (W18).

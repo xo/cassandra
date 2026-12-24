@@ -2,7 +2,7 @@
 
 Status: Decided. Amends D3.
 
-Ken decided this on 2026-10-08.
+The maintainer decided this on 2026-10-08.
 
 D110 of `dbmeta` is the standard for every `xo` repository. This repository
 follows it:

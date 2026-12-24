@@ -4,7 +4,7 @@ D30 to D33 amended this design on 2026-10-08: the DSN, the types, the options an
 the errors follow `dbimp`. Where this document and those decisions differ, the
 decisions win, and the sections below carry the change.
 
-This document is the target design for the rewritten `cassandra` driver. Ken
+This document is the target design for the rewritten `cassandra` driver. The maintainer
 accepted it on 2026-09-27, as D17 in [decisions/](decisions/README.md) records. D18 to D24
 settle the questions that it left open. The work that builds it is W16 in
 [BACKLOG.md](BACKLOG.md).
@@ -612,7 +612,7 @@ They agreed on these points, and the design follows them:
 They disagreed on these points:
 
 - Query options. Gemini proposed typed arguments. DeepSeek proposed context
-  values. Ken chose both, and an argument overrides the context (D23).
+  values. The maintainer chose both, and an argument overrides the context (D23).
 - Scan dispatch. Gemini proposed "try gocql, and fall back on any error".
   DeepSeek proposed a dispatch on the destination type, because gocql can
   write part of a slice or a struct before it fails. The design takes the

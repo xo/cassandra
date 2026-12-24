@@ -4,7 +4,7 @@
 before you change anything:
 
 - [`docs/PLAN.md`](docs/PLAN.md) holds the plan and the open questions. Do not
-  decide an open question yourself. Ask Ken. Every decision is a file in
+  decide an open question yourself. Ask the maintainer. Every decision is a file in
   [`docs/decisions/`](docs/decisions/README.md).
 - [`docs/BACKLOG.md`](docs/BACKLOG.md) holds the planned work, in order.
 
@@ -20,7 +20,7 @@ one place to talk about the project:
 
 To report a bug, ask a question or propose a change, open a discussion. Say
 which release of the driver and which server you use, and show the statement and
-the error. Ken reads the discussions. To propose a change to the code, describe
+the error. The maintainer reads the discussions. To propose a change to the code, describe
 it in a discussion before you write it, because an open question in
 `docs/PLAN.md` can decide the answer.
 

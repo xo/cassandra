@@ -2,7 +2,7 @@
 
 Status: Decided.
 
-Ken accepted this on 2026-09-27.
+The maintainer accepted this on 2026-09-27.
 
 `github.com/gocql/gocql` is now `github.com/apache/cassandra-gocql-driver/v2`.
 This repository pins a `gocql/gocql` pseudo version from 2020-08-15.

@@ -2,7 +2,7 @@
 
 Status: Decided. Amends D24 and D31.
 
-Ken decided this on 2026-10-08, and it answers open question 13. A standard URL
+The maintainer decided this on 2026-10-08, and it answers open question 13. A standard URL
 holds one host, so the host part of the DSN holds one host, and each further host
 is a `host` key of the query:
 
