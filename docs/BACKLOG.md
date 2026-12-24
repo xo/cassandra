@@ -22,8 +22,8 @@ that heading. It does not disappear. A heading with no status is open. The
 statuses in use are `Done`, `Dropped` and `Superseded by Wn`.
 
 Decisions are a separate series, `D1`, `D2` and so on, in
-[PLAN.md](PLAN.md). Do not confuse the two where both appear in one commit
-message.
+[decisions/](decisions/README.md). Do not confuse the two where both appear in
+one commit message.
 
 ## Where the items came from
 
@@ -377,6 +377,10 @@ value with the type of the wrong column.
 W16 also found that `gocql.Unmarshal` into a `*[]any` panics when an element
 of the tuple is NULL.
 
+The driver uses gocql `v2.2.0` since `v0.3.0`. The change log of that release
+names no fix for a tuple, and nobody measured it. Run both cases against `v2.2.0`
+before you write the report.
+
 Filing an issue in another project is Ken's decision. Once he agrees, write
 the report with a small program that fails, and link it here.
 
@@ -412,11 +416,15 @@ release notes of each gocql upgrade for this change.
   `QueryRowContext`, and `ExecContext` discards it. `RowsAffected` can
   report it as 0 or 1 instead. Measure what `usql` shows before you choose.
 
-## W20. Rename the module, the package and the driver to cassandra
+## W20. Rename the module, the package and the driver to cassandra. Done.
 
-Ken decided this on 2026-10-08 (D27). The change in this repository is done and
-staged. What remains is in the other repositories, and each makes it by its own
-rules:
+Done. This repository changed in `v0.1.0`, on 2026-10-08. On 2026-12-25, `dburl`
+`v0.61.0` names the scheme and the driver `cassandra`, and `usql` and the tests
+of `dbmeta` require `v0.3.0` of this module. The workflow pins `v0.7.0` of
+`dbmeta`. The list below is the plan of 2026-10-08.
+
+Ken decided this on 2026-10-08 (D27). What remained was in the other
+repositories, and each made it by its own rules:
 
 - `dburl`: name the scheme and the driver `cassandra`, with `cql` as an alias.
   Set `GoPackage` to `github.com/xo/cassandra`. Send the URL with the scheme
@@ -432,12 +440,15 @@ rules:
 
 Ken tags the module (open question 9).
 
-## W21. Move the driver to the drivers of dbimp
+## W21. Move the driver to the drivers of dbimp. Done.
 
-Ken decided this on 2026-10-08 (D30 to D33). The change in this repository is
-done and staged: the DSN, the types, the options and the errors follow `dbimp`,
-and the tests cover each. What remains is in the other repositories, and each
-makes it by its own rules (W20):
+Done. This repository changed in `v0.1.0`, on 2026-10-08, and the other
+repositories followed, as W20 records. The list below is the plan of
+2026-10-08.
+
+Ken decided this on 2026-10-08 (D30 to D33). The DSN, the types, the options and
+the errors follow `dbimp`, and the tests cover each. What remained was in the
+other repositories, and each made it by its own rules (W20):
 
 - `dburl`: the scheme and the driver name `cassandra`, with `cql`, `ca`,
   `datastax`, `scy` and `scylla` as aliases, the URL as the DSN, and the

@@ -20,12 +20,10 @@ marked "not measured" names its source.
 - `dbrun` starts `cassandra-3.11`, `cassandra-4.0`, `cassandra-4.1`,
   `cassandra-5.0` and the `scylla` releases. The release list lives in
   `dbmeta`, and the workflow reads it (D21).
-- The scheme in `dburl` is `cql`, with the aliases `ca`, `cassandra`,
-  `datastax`, `scy` and `scylla`, and its generator writes the older list of
-  hosts (read: `dburl/scheme.go` and `dburl/dsn.go` on 2026-10-08). That
-  disagrees with this driver, which reads `cassandra://` only (D31), so `dburl`
-  must change, and Ken decided how (D35, open question 19). `usql` imports this driver in
-  `drivers/cassandra/cassandra.go`.
+- The scheme in `dburl` is `cassandra`, with the aliases `ca`, `cass`, `cql`,
+  `datastax`, `scy` and `scylla` (read: `scheme.go` of `dburl` `v0.61.0` on
+  2026-12-25). This driver reads `cassandra://` only (D31). `usql` imports this
+  driver in `internal/cassandra.go`.
 - The server reports its version with `SELECT release_version FROM
   system.local` (read: `dbmeta`).
 

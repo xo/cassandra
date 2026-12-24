@@ -16,11 +16,12 @@ follows, and every file is named in the layout table in [AGENTS.md](../AGENTS.md
 ## What exists
 
 The driver is written to [DESIGN.md](DESIGN.md) (D17, W16). It has the
-`cassandra` registration, a DSN in two forms (D5, D24), query options (D23),
-canonical column values (D17, D25) and the errors of D9. The module has no tag
-yet. Every decision is a file in [decisions/](decisions/README.md), and the
-index is there (D29). Every work item is in [BACKLOG.md](BACKLOG.md). Where the
-work stands is in [PROGRESS.md](PROGRESS.md).
+`cassandra` registration, a DSN that is a URL (D31), query options (D23),
+canonical column values (D25, D32) and the errors of D9 and D33. The first tag
+is `v0.1.0`, of 2026-10-08, and the latest tag is `v0.3.0`, of 2026-12-09.
+Every decision is a file in [decisions/](decisions/README.md), and the index is
+there (D29). Every work item is in [BACKLOG.md](BACKLOG.md). Where the work
+stands is in [PROGRESS.md](PROGRESS.md).
 
 ## Testing plan
 
@@ -38,15 +39,20 @@ Do not decide an open question yourself. Ask Ken. When one is answered, it
 becomes a numbered decision in [decisions/](decisions/README.md) and leaves
 this list.
 
-Ken answered the first seven on 2026-09-27, as D17 to D23 record. The next
-question takes the next number, so that "open question 1" in an older entry
-still means the question that D18 answered.
+Ken answered the first seven on 2026-09-27, as D17 to D23
+record, and the questions of the move to `dbimp` on 2026-10-08, as D34 and D35
+record. Questions 18 and 19 were work in other repositories, and that work is
+done:
 
-18. Does `dbmeta` give Cassandra an ordinary role? Ken asked for one (D35).
-    `dbrun` names only the administrator `cassandra`, so the tests run as that
-    user only. The work is in `dbmeta`.
-19. Does `dburl` reach this driver? Ken decided how (D35): the scheme and the
-    driver `cassandra`, the aliases `cql`, `ca`, `datastax`, `scy` and `scylla`,
-    the URL `cassandra://` and the `GoPackage` `github.com/xo/cassandra`. The
-    work is in `dburl`, and `dbmeta` prints `scylla://` for ScyllaDB, which
-    this driver refuses, until it follows (W21).
+- Question 18: `dbmeta` has an ordinary Cassandra role, and the workflow runs
+  a test as that role.
+- Question 19: `dburl` has the scheme and the driver `cassandra`, and it names
+  `github.com/xo/cassandra`.
+
+The next question takes the next number, so that a number in an older entry
+still means the same question.
+
+20. If the tuple faults are still in gocql `v2.2.0`, does Ken want a report to
+    Apache (W18)?
+21. Does this module move to `dbimp` `v0.28.0` now, or when it needs a change
+    from it? `usql` requires `v0.28.0`, and this module requires `v0.26.1`.
