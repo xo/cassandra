@@ -1,0 +1,45 @@
+# Publishes the GitHub release of a version tag.
+#
+# A push of an annotated tag such as v0.4.0 starts it. The first line of the tag
+# message is the tag, and the rest is the notes of the release. To keep a Markdown
+# heading in the notes, make the tag with this command:
+#
+#   git tag -a --cleanup=whitespace -F notes.md v0.4.0
+#
+# To publish a tag that exists, run the workflow by hand and give the tag.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The existing tag to publish
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Publish
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
+          if [ "$(git cat-file -t "refs/tags/$TAG")" != tag ]; then
+            echo "$TAG is not an annotated tag" >&2
+            exit 1
+          fi
+          git for-each-ref --format='%(contents:body)' "refs/tags/$TAG" > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "the message of $TAG has no notes after its first line" >&2
+            exit 1
+          fi
+          gh release create "$TAG" --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
