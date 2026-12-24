@@ -56,3 +56,4 @@ series never mix.
 | [D33](D033-the-options-and-the-errors-are-those-of-dbimp.md) | The options and the errors are those of dbimp | Decided. Amends D9 and D23 |
 | [D34](D034-the-host-part-of-a-dsn-holds-one-host.md) | The host part of a DSN holds one host | Decided. Amends D24 and D31 |
 | [D35](D035-the-open-questions-of-the-move-are-answered.md) | The open questions of the move are answered | Decided. Amends D32 |
+| [D36](D036-the-module-moves-to-v0-28-0-of-dbimp.md) | The module moves to v0.28.0 of dbimp | Decided |

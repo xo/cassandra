@@ -18,7 +18,7 @@ follows, and every file is named in the layout table in [AGENTS.md](../AGENTS.md
 The driver is written to [DESIGN.md](DESIGN.md) (D17, W16). It has the
 `cassandra` registration, a DSN that is a URL (D31), query options (D23),
 canonical column values (D25, D32) and the errors of D9 and D33. The first tag
-is `v0.1.0`, of 2026-10-08, and the latest tag is `v0.3.0`, of 2026-12-09.
+is `v0.1.0`, of 2026-10-08, and the latest tag is `v0.3.1`, of 2026-12-25.
 Every decision is a file in [decisions/](decisions/README.md), and the index is
 there (D29). Every work item is in [BACKLOG.md](BACKLOG.md). Where the work
 stands is in [PROGRESS.md](PROGRESS.md).
@@ -49,10 +49,10 @@ done:
 - Question 19: `dburl` has the scheme and the driver `cassandra`, and it names
   `github.com/xo/cassandra`.
 
+Ken answered question 21 on 2026-12-25, as D36 records.
+
 The next question takes the next number, so that a number in an older entry
 still means the same question.
 
 20. Does Ken want a report to Apache about the tuple faults? Both are still in
     gocql `v2.2.0` (W18).
-21. Does this module move to `dbimp` `v0.28.0` now, or when it needs a change
-    from it? `usql` requires `v0.28.0`, and this module requires `v0.26.1`.

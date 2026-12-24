@@ -116,7 +116,7 @@ Ken.
 ## Decisions
 
 `docs/decisions/` holds every decision, one file each, and
-`docs/decisions/README.md` is the index of all 35 decisions. Read the status
+`docs/decisions/README.md` is the index of all 36 decisions. Read the status
 first, because a decision can amend or replace an earlier one. A decision is
 never edited to change its conclusion. A new decision gets the next number and a
 file of its own, and its row in the index. See D29.

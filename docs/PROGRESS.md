@@ -5,8 +5,8 @@ from it. Update it at the end of each step.
 
 ## Where the work stands
 
-On 2026-12-25, `main` is at `e5f04e8`, which is the tag `v0.3.0`. On that commit,
-CI passed the unit tests, the lint, and the integration tests on
+The latest tag is `v0.3.1`, of 2026-12-25, which moves `dbimp` to `v0.28.0` (D36)
+and changes no code of the driver. On `v0.3.0`, CI passed the unit tests, the lint, and the integration tests on
 `cassandra-3.11`, `cassandra-5.0`, `scylla-2025.1` and `scylla-2026.3`.
 
 `usql`, `dbtpl` and the tests of `dbmeta` require `v0.3.0`. `dburl` has the scheme
@@ -26,6 +26,7 @@ and the driver `cassandra`. W20 and W21 are done.
 | `v0.2.5` | 2026-11-08 | Badges and the link bar in the README |
 | `v0.2.6` | 2026-11-26 | The documents name Discussions as the place to report and to propose |
 | `v0.3.0` | 2026-12-09 | `dbimp.ErrAuthentication` replaces `ErrAuthentication`, which breaks a caller that used it. A decimal that has the method `Decompose` binds. gocql `v2.2.0` and `dbimp` `v0.26.1` |
+| `v0.3.1` | 2026-12-25 | `dbimp` `v0.28.0` (D36), and the documents |
 
 ## Next
 
@@ -37,5 +38,5 @@ and the driver `cassandra`. W20 and W21 are done.
 
 ## Open for Ken
 
-Open questions 20 and 21 in [PLAN.md](PLAN.md) wait for Ken: a report to Apache
-about tuples (W18), and the move to `dbimp` `v0.28.0`.
+Open question 20 in [PLAN.md](PLAN.md) waits for Ken: a report to Apache about
+tuples (W18).
