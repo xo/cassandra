@@ -377,9 +377,18 @@ value with the type of the wrong column.
 W16 also found that `gocql.Unmarshal` into a `*[]any` panics when an element
 of the tuple is NULL.
 
-The driver uses gocql `v2.2.0` since `v0.3.0`. The change log of that release
-names no fix for a tuple, and nobody measured it. Run both cases against `v2.2.0`
-before you write the report.
+Both faults are still in gocql `v2.2.0`, measured on 2026-12-25 with
+`cassandra-5.0` and `scylla-2026.4`:
+
+- A tuple as one `[]any` fails with `expected 3 values send got 2` for a
+  statement with two markers. A batch fails the same way.
+- The elements as separate arguments fail with `cannot marshal int into tuple`.
+- `gocql.Unmarshal` into a `*[]any` panics with `reflect: call of
+  reflect.Value.Type on zero Value` when an element is NULL.
+
+This driver scans a tuple with a NULL element correctly, because it does not use
+that call. A search of the CASSGO project in the issue tracker of Apache on the
+same day found no report of either fault.
 
 Filing an issue in another project is Ken's decision. Once he agrees, write
 the report with a small program that fails, and link it here.

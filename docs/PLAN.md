@@ -52,7 +52,7 @@ done:
 The next question takes the next number, so that a number in an older entry
 still means the same question.
 
-20. If the tuple faults are still in gocql `v2.2.0`, does Ken want a report to
-    Apache (W18)?
+20. Does Ken want a report to Apache about the tuple faults? Both are still in
+    gocql `v2.2.0` (W18).
 21. Does this module move to `dbimp` `v0.28.0` now, or when it needs a change
     from it? `usql` requires `v0.28.0`, and this module requires `v0.26.1`.

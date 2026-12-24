@@ -221,7 +221,7 @@ column of a lightweight transaction, run it with `QueryContext`.
 
 `ExecContext` returns `driver.ResultNoRows`, because Cassandra reports no row
 count and no insert ID. A named argument from `sql.Named` is an error, because
-gocql cannot bind a value by name. gocql `v2.1.2` cannot bind a tuple, so write
+gocql cannot bind a value by name. gocql `v2.2.0` cannot bind a tuple, so write
 a tuple as a CQL literal.
 
 # Scanning

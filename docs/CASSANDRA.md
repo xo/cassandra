@@ -140,7 +140,7 @@ an error that wraps `dbimp.ErrNotSupported`, because gocql has no call that
 binds by name. The driver binds the canonical types of the table as arguments
 too: a `dbimp.Date`, a `dbimp.LocalTime`, a `dbimp.Interval`, an
 `*apd.Decimal`, a `netip.Addr`, a `uuid.UUID` and a `dbimp.Vector`. gocql
-`v2.1.2` cannot bind a tuple, and a tuple is written as a CQL literal (D17).
+`v2.2.0` cannot bind a tuple, and a tuple is written as a CQL literal (D17).
 
 ## Transactions
 
@@ -255,5 +255,5 @@ transaction fails on a ScyllaDB with tablets, and ScyllaDB refuses the type hint
 rewritten to `cassandra://`, because the driver has the one name.
 
 A counter, a tuple and a user defined type are not in the round trip. A counter
-column takes no `INSERT`, gocql `v2.1.2` cannot bind a tuple, and a user defined
+column takes no `INSERT`, gocql `v2.2.0` cannot bind a tuple, and a user defined
 type needs a type that `TestIntegrationTypes` makes first.
